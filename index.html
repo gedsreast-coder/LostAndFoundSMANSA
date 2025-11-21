@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Laporan Kehilangan & Penemuan - SMAN 1 Bangkalan</title>
+<style>
+:root {
+    --bg: #66ccff;
+    --card: #ffffff;
+    --accent: #2b6cb0;
+    --muted: #6b7280;
+    --success: #16a34a;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, var(--bg), #ccffff);
+    margin: 0;
+    color: #0f172a;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 28px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), #7dd3fc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 20px;
+    box-shadow: 0 6px 18px rgba(43, 108, 176, 0.18);
+}
+
+h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+p.lead {
+    margin: 6px 0 18px;
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(12, 16, 29, 0.06);
+}
+
+form .row {
+    display: flex;
+    gap: 8px;
+}
+
+label {
+    font-size: 13px;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+}
+
+input[type=text],
+input[type=date],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #e6eef8;
+    background: #fbfdff;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 0;
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(43, 108, 176, 0.12);
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.tab {
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.tab.active {
+    background: linear-gradient(90deg, #e6f0ff, white);
+    color: var(--accent);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 560px;
+    overflow: auto;
+    padding-right: 6px;
+}
+
+.item {
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #eef5ff;
+    background: linear-gradient(180deg, #fff, #fbfdff);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;                /* ruang kecil untuk ikon jika ditambahkan */
+    padding: 4px 10px;       /* ramping & proporsional */
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 11px;         /* ukuran lebih kecil dan elegan */
+    line-height: 1;
+    box-sizing: border-box;
+    white-space: nowrap;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    cursor: default;
+}
+
+.chip.lost {
+    background: #fff1f2;
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.12);
+    box-shadow: 0 1px 0 rgba(239,68,68,0.02);
+}
+
+.chip.found {
+    background: #ecfdf5;
+    color: var(--success);
+    border: 1px solid rgba(22, 163, 74, 0.12);
+    box-shadow: 0 1px 0 rgba(22,163,74,0.02);
+}
+
+/* opsional: sedikit efek hover untuk pointer (tidak mengubah fungsi) */
+.chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+}
+
+.search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.search input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #e6eef8;
+}
+
+footer {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* toast */
+.toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #0f172a;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.4);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* responsive */
+@media (max-width: 980px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        padding: 16px;
+    }
+}
+
+/* New Background */
+body {
+    background: linear-gradient(180deg, var(--bg), #eef2ff),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23e6f0ff" opacity="0.1"/></svg>')
+        repeat;
+    background-size: cover;
+}
+
+.logo {
+    width: 70px;        /* ukuran kotak logo */
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img {
+    width: 100%;        /* biar ngikutin ukuran div */
+    height: 100%;
+    object-fit: cover;  /* biar rapih */
+    border-radius: 50%; /* bulatkan logo, kalau ga mau bulat tinggal hapus */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* efek glow tipis */
+}
+/* Menu */
+.hamburger {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--accent);
+  z-index: 1000;
+}
+.menu-dropdown {
+  position: fixed;
+  top: 50px;
+  right: 20px;
+  background: var(--card);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: none;
+  flex-direction: column;
+  padding: 10px;
+  gap: 8px;
+  z-index: 1000;
+}
+.menu-dropdown.show { display: flex; }
+.menu-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.menu-item:hover { background: #f1f5f9; color: var(--accent); }
+
+/* Login modal */
+.login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.login-form {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  width: 300px;
+}
+.login-form input { margin-bottom: 10px; }
+.myreports-form { margin-bottom: 12px; }
+.myreports-list { max-height: 400px; overflow: auto; }
+
+/* ===================================================== */
+/* === PATCH: FIX TAB TERTUTUP, MENU BISA DIKLIK === */
+/* ===================================================== */
+.hamburger { z-index: 2000 !important; }
+.menu-dropdown { z-index: 1999 !important; }
+.login-modal { z-index: 3000 !important; }
+.toast { z-index: 4000 !important; }
+
+.container, .grid, .tab, .tabs {
+  position: relative;
+  z-index: 10;
+}
+
+body { position: relative; z-index: 1; }
+
+/* ===================================================== */
+</style>
+</head>
+
+<body>
+  <div class="hamburger">☰</div>
+  <div class="menu-dropdown" id="menuDropdown">
+    <div class="menu-item" id="adminLogin">Admin Login</div>
+    <div class="menu-item" id="viewMyReports">Lihat Laporan Saya</div>
+  </div>
+
+  <div class="container">
+    <!-- header -->
+    <header>
+      <div class="logo">
+      <img src="https://c.termai.cc/i94/pR65b.png">
+      </div>
+      <div>
+        <h1>Laporan Kehilangan & Penemuan - SMAN 1 Bangkalan</h1>
+        <p class="lead">Laporkan barang hilang atau yang ditemukan. Data tersimpan di browser & bisa diekspor.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="tabs">
+          <div class="tab active" data-tab="report">Buat Laporan</div>
+          <div class="tab admin-only" data-tab="daftar" style="display:none">Daftar & Kelola</div>
+          <div class="tab" data-tab="myreports">Laporan Saya</div>
+        </div>
+
+        <!-- Report Form -->
+<div id="report">
+  <form id="reportForm">
+    <label>Jenis Laporan</label>
+    <div class="row" style="margin-bottom:12px">
+      <select id="type" required>
+        <option value="lost">Kehilangan</option>
+        <option value="found">Penemuan</option>
+      </select>
+      <input type="date" id="date" required />
+    </div>
+
+    <label>Nama Barang</label>
+    <input type="text" id="title" placeholder="Contoh: Payung hitam" required />
+
+    <label>Lokasi ditemui/kehilangan</label>
+    <input type="text" id="location" placeholder="Contoh: Perpustakaan, Lapangan" />
+
+    <label>Deskripsi / Ciri-ciri</label>
+    <textarea id="description" placeholder="Tuliskan ciri khusus, merk, warna, kondisi..."></textarea>
+
+    <label>Pelapor (Nama / No. HP / Kelas)</label>
+    <input type="text" id="reporter" placeholder="Contoh: Ani / 0812xxxx / 8A" />
+
+    <!-- 📸 Tambahan: Upload Foto -->
+    <label>Foto Barang (opsional)</label>
+    <input type="file" id="photo" accept="image/*" />
+
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button class="btn" type="submit">Kirim Laporan</button>
+      <button class="btn ghost" type="button" id="resetBtn">Reset</button>
+    </div>
+  </form>
+</div>
+        <!-- Daftar -->
+        <div id="daftar" style="display:none">
+          <div class="search">
+            <input id="q" placeholder="Cari nama barang, lokasi, atau pelapor..." />
+            <button class="btn ghost" id="exportBtn">Ekspor JSON</button>
+            <button class="btn ghost" id="importBtn">Impor JSON</button>
+            <button class="btn ghost" id="exportExcelBtn">Ekspor Excel</button>
+            <button class="btn ghost" id="printBtn">Print Laporan</button>
+            <input type="file" id="fileInput" accept="application/json" style="display:none" />
+          </div>
+
+          <div style="display:flex;gap:10px;margin-bottom:12px">
+            <button class="btn ghost" id="showAll">Tampilkan Semua</button>
+            <button class="btn ghost" id="showLost">Hanya Kehilangan</button>
+            <button class="btn ghost" id="showFound">Hanya Penemuan</button>
+            <button class="btn ghost" id="clearAll">Hapus Semua</button>
+          </div>
+
+          <div class="list" id="list"></div>
+        </div>
+        
+        <!-- My Reports -->
+        <div id="myreports" style="display:none">
+          <div class="myreports-form">
+            <label>Masukkan Nama Pelapor</label>
+            <input type="text" id="myReporter" placeholder="Contoh: Ani / 0812xxxx / 8A" />
+            <button class="btn" id="viewMyBtn">Lihat Laporan Saya</button>
+          </div>
+          <div class="myreports-list" id="myList"></div>
+        </div>
+
+      </div> <!-- card -->
+
+      <!-- Aside -->
+      <aside class="card">
+        <h3>Petunjuk singkat</h3>
+        <ol>
+          <li>Gunakan tab "Buat Laporan" untuk memasukkan data barang hilang atau ditemukan.</li>
+          <li>Data disimpan di browser (localStorage). Untuk berbagi, gunakan tombol Ekspor JSON.</li>
+          <li>Jika barang diklaim, tekan tombol "Tandai Terambil" untuk menandai selesai.</li>
+        </ol>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
+        <h4>Fitur</h4>
+        <ul>
+          <li>Pencarian dan filter</li>
+          <li>Ekspor / Impor data (JSON)</li>
+          <li>Notifikasi sukses/gagal</li>
+          <li>Data sementara aman di perangkat</li>
+        </ul>
+
+        <footer>Dibuat untuk lingkungan sekolah.</footer>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toast" style="display:none" class="toast"></div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="login-modal" style="display:none">
+    <div class="login-form">
+      <h3>Login Admin</h3>
+      <input type="text" id="adminUsn" placeholder="Username" />
+      <input type="password" id="adminPw" placeholder="Password" />
+      <button class="btn" id="loginBtn">Login</button>
+      <button class="btn ghost" id="cancelLogin">Batal</button>
+    </div>
+  </div>
+
+<script>
+/* Simple Storage */
+const LS_KEY = 'school_lostfound_v1';
+function loadData(){
+  try{const raw = localStorage.getItem(LS_KEY); return raw? JSON.parse(raw): {items: []}}
+  catch(e){return {items: []}}
+}
+function saveData(db){localStorage.setItem(LS_KEY, JSON.stringify(db))}
+
+function genId(){return 'id'+Math.random().toString(16).slice(2)}
+
+const db = loadData();
+if(!db.items || !Array.isArray(db.items)) db.items = [];
+if(db.items.length===0){
+  db.items.push({id:genId(),type:'lost',date:'2025-11-10',title:'Payung hitam',location:'Perpustakaan',description:'Pegangan merah, kondisi baik',reporter:'Budi / 8B',status:'open'});
+  db.items.push({id:genId(),type:'found',date:'2025-11-12',title:'Buku catatan biru',location:'Ruang makan',description:'Tulisan nama: Siti',reporter:'Anton / Petugas kantin',status:'open'});
+  saveData(db);
+}
+
+/* UI Refs */
+const tabs = document.querySelectorAll('.tab');
+const reportForm = document.getElementById('reportForm');
+const listEl = document.getElementById('list');
+const qEl = document.getElementById('q');
+const toast = document.getElementById('toast');
+
+/* Menu refs */
+const hamburger = document.querySelector('.hamburger');
+const menuDropdown = document.getElementById('menuDropdown');
+const adminLoginBtn = document.getElementById('adminLogin');
+const viewMyReportsBtn = document.getElementById('viewMyReports');
+const loginModal = document.getElementById('loginModal');
+const loginBtn = document.getElementById('loginBtn');
+const cancelLogin = document.getElementById('cancelLogin');
+const myReporterEl = document.getElementById('myReporter');
+const viewMyBtn = document.getElementById('viewMyBtn');
+const myListEl = document.getElementById('myList');
+
+let isAdminLoggedIn = false;
+
+/* ============================= */
+/* NOTIFY FUNCTION (ASLI + PATCH) */
+/* ============================= */
+function notify(msg, type){
+  toast.textContent = msg;
+  toast.style.background = type === "error" ? "#ef4444" : "#16a34a";
+  toast.style.display = "flex";
+  setTimeout(()=> toast.style.display="none", 2200);
+}
+
+/* Hamburger toggle */
+hamburger.addEventListener('click', () => {
+  menuDropdown.classList.toggle('show');
+});
+
+/* Admin login */
+adminLoginBtn.addEventListener('click', () => {
+  menuDropdown.classList.remove('show');
+  loginModal.style.display = 'flex';
+});
+
+loginBtn.addEventListener('click', () => {
+  const usn = document.getElementById('adminUsn').value;
+  const pw = document.getElementById('adminPw').value;
+  if (usn === 'admin1' && pw === 'kucing1') {
+    isAdminLoggedIn = true;
+    loginModal.style.display = 'none';
+    notify('Login berhasil', 'success');
+    // Tampilkan tab daftar untuk admin
+    document.querySelector('.tab[data-tab="daftar"]').style.display = 'block';
+    document.querySelector('.tab[data-tab="daftar"]').click();
+  } else {
+    notify('Username atau password salah', 'error');
+  }
+});
+
+cancelLogin.addEventListener('click', () => {
+  loginModal.style.display = 'none';
+});
+
+/* My Reports */
+viewMyReportsBtn.addEventListener('click', () => {
+  menuDropdown.classList.remove('show');
+  document.querySelector('.tab[data-tab="myreports"]').click();
+});
+
+viewMyBtn.addEventListener('click', () => {
+  const reporter = myReporterEl.value.trim();
+  if (!reporter) return notify('Masukkan nama pelapor', 'error');
+  renderMyList(reporter);
+});
+
+function renderMyList(reporter) {
+  const state = loadData();
+  const items = state.items.filter(i => i.reporter.toLowerCase().includes(reporter.toLowerCase()));
+  myListEl.innerHTML = items.length ?
+    items.map(i => renderMyItem(i)).join('') :
+    '<div style="color:var(--muted)">Tidak ada laporan ditemukan.</div>';
+}
+
+function renderMyItem(i) {
+  // Ekstrak informasi dari reporter (format: Nama / No. HP / Kelas)
+  const reporterParts = i.reporter.split('/').map(part => part.trim());
+  const nama = reporterParts[0] || '';
+  const telepon = reporterParts[1] || '';
+  
+  return `
+  <div class="item">
+    <div>
+      <div><strong>Nama Benda:</strong> ${i.title}</div>
+      <div class="meta"><strong>Ciri-ciri:</strong> ${i.description || '-'}</div>
+      <div class="meta"><strong>Nama:</strong> ${nama}</div>
+      <div class="meta"><strong>Telepon:</strong> ${telepon}</div>
+      <div class="meta"><strong>Tanggal Lapor:</strong> ${i.date}</div>
+      <div class="meta"><strong>Status:</strong> ${statusToText(i.status)}</div>
+      ${i.status !== 'done' ? `<button class="btn ghost" onclick="markAsClaimed('${i.id}')" style="margin-top:8px">Tandai Terambil</button>` : ''}
+    </div>
+    <div class="chip ${i.type}">${i.type === 'lost' ? 'Hilang' : 'Ditemukan'}</div>
+  </div>
+  `;
+}
+
+/* Tabs switching */
+tabs.forEach(t => t.addEventListener('click', () => {
+  if (t.dataset.tab === 'daftar' && !isAdminLoggedIn)
+    return notify('Hanya admin yang bisa mengakses', 'error');
+
+  tabs.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+
+  document.getElementById('report').style.display = t.dataset.tab === 'report' ? 'block' : 'none';
+  document.getElementById('daftar').style.display = t.dataset.tab === 'daftar' ? 'block' : 'none';
+  document.getElementById('myreports').style.display = t.dataset.tab === 'myreports' ? 'block' : 'none';
+
+  if (t.dataset.tab === 'daftar') renderList();
+  if (t.dataset.tab === 'myreports') myListEl.innerHTML = '';
+}));
+
+/* Form Submit */
+reportForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  try {
+    const type = document.getElementById('type').value;
+    const date = document.getElementById('date').value || new Date().toISOString().slice(0,10);
+    const title = document.getElementById('title').value.trim();
+    const location = document.getElementById('location').value.trim();
+    const description = document.getElementById('description').value.trim();
+    const reporter = document.getElementById('reporter').value.trim();
+
+    if(!title) return notify('Nama barang harus diisi','error');
+    if(!reporter) return notify('Pelapor harus diisi','error');
+
+    const item = {
+      id: genId(),
+      type, date, title, location, description, reporter,
+      status:'open', createdAt:Date.now()
+    };
+
+    const state = loadData(); 
+    state.items.unshift(item); 
+    saveData(state);
+
+    reportForm.reset();
+    notify('Laporan berhasil dikirim','success');
+    
+  } catch(err){
+    notify('Gagal mengirim laporan','error');
+  }
+});
+
+document.getElementById('resetBtn').addEventListener('click',()=>reportForm.reset());
+
+/* Render List */
+function renderList(filter){
+  const state = loadData();
+  let items = state.items.slice();
+
+  if (filter === "lost") items = items.filter(i => i.type === "lost");
+  if (filter === "found") items = items.filter(i => i.type === "found");
+
+  if (qEl.value.trim()) {
+    const q = qEl.value.toLowerCase();
+    items = items.filter(i =>
+      i.title.toLowerCase().includes(q) ||
+      i.location.toLowerCase().includes(q) ||
+      i.reporter.toLowerCase().includes(q)
+    );
+  }
+
+  listEl.innerHTML = items.map(i=>renderItem(i)).join('');
+}
+
+// PERBAIKAN: Kembalikan renderItem seperti semula dengan tombol admin
+function renderItem(i){
+  return `
+    <div class="item">
+      <div>
+        <div><strong>${i.title}</strong></div>
+        <div class="meta">${i.description || '-'}</div>
+        <div class="meta">${i.reporter}</div>
+        <div class="meta"><strong>Tanggal Kirim:</strong> ${i.date}</div>
+        <div class="meta"><strong>Tanggal Selesai:</strong> ${i.status === 'done' ? new Date().toISOString().slice(0,10) : 'Masih diproses'}</div>
+        <div class="meta"><strong>Status:</strong> ${statusToText(i.status)}</div>
+      </div>
+      
+      <div class="actions">
+        ${isAdminLoggedIn ? `
+        <button class="btn ghost" onclick="changeStatus('${i.id}')">Ubah Status</button>
+        <button class="btn ghost" onclick="deleteReport('${i.id}')">Hapus</button>
+        ` : ""}
+      </div>
+
+      <div class="chip ${i.type}">${i.type === 'lost' ? 'Hilang' : 'Ditemukan'}</div>
+    </div>
+  `;
+}
+
+qEl.addEventListener('input', ()=>renderList());
+document.getElementById('showAll').onclick = ()=>renderList();
+document.getElementById('showLost').onclick = ()=>renderList("lost");
+document.getElementById('showFound').onclick = ()=>renderList("found");
+
+document.getElementById('clearAll').onclick = ()=>{
+  if (confirm("Yakin ingin menghapus semua data?")) {
+    saveData({items: []});
+    renderList();
+    notify("Semua data dihapus","success");
+  }
+};
+
+document.getElementById('exportBtn').onclick = ()=>{
+  const data = JSON.stringify(loadData());
+  const blob = new Blob([data], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "lostfound_export.json";
+  a.click();
+
+  notify("Data berhasil diekspor","success");
+};
+
+document.getElementById('importBtn').onclick = ()=>{
+  document.getElementById('fileInput').click();
+};
+
+document.getElementById('fileInput').onchange = (e)=>{
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function() {
+    try{
+      const json = JSON.parse(reader.result);
+      if (!json.items) throw new Error("Format salah");
+
+      saveData(json);
+      renderList();
+      notify("Data berhasil diimpor","success");
+    }catch(err){
+      notify("Gagal impor JSON","error");
+    }
+  };
+  reader.readAsText(file);
+};
+</script>
+
+</body>
+</html>
+<!-- SOUND EFFECT -->
+<audio id="notifSound">
+  <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+</audio>
+
+<script>
+// =========================================================
+// 1. NOTIFIKASI REAL-TIME UNTUK ADMIN (TANPA MERUSAK KODE)
+// =========================================================
+
+let lastCount = loadData().items.length;
+
+setInterval(() => {
+  if (!isAdminLoggedIn) return;
+
+  const dbNow = loadData();
+  if (dbNow.items.length > lastCount) {
+      notify("Laporan baru diterima!", "success");
+      document.getElementById("notifSound").play();
+  }
+
+  lastCount = dbNow.items.length;
+}, 2000);
+
+
+// =========================================================
+// 2. TAMBAH TOMBOL LOGOUT DI MENU
+// =========================================================
+
+const logoutBtn = document.createElement("div");
+logoutBtn.className = "menu-item";
+logoutBtn.textContent = "Logout Admin";
+logoutBtn.style.display = "none";
+menuDropdown.appendChild(logoutBtn);
+
+logoutBtn.addEventListener("click", () => {
+  isAdminLoggedIn = false;
+  logoutBtn.style.display = "none";
+  // Sembunyikan tab daftar saat logout
+  document.querySelector('.tab[data-tab="daftar"]').style.display = 'none';
+  notify("Berhasil logout", "success");
+  renderList();
+});
+
+
+// Tampilkan tombol logout setelah admin login
+loginBtn.addEventListener("click", () => {
+  if (isAdminLoggedIn) {
+     logoutBtn.style.display = "block";
+  }
+});
+
+
+// =========================================================
+// 3. FITUR UBAH STATUS LAPORAN ADMIN (DIPERBAIKI)
+// =========================================================
+
+// Konversi status → teks
+function statusToText(s) {
+  if (s === "open") return "Belum diproses admin";
+  if (s === "processing") return "Sedang diproses admin";
+  if (s === "done") return "Sudah diproses admin";
+  return s;
+}
+
+
+// Fungsi ubah status - DIPERBAIKI: Kembalikan seperti semula
+window.changeStatus = function(id) {
+  const dbNow = loadData();
+  const item = dbNow.items.find(x => x.id === id);
+  if (!item) return;
+
+  const newStatus = prompt(
+`Ubah status laporan:
+1 = Belum diproses admin
+2 = Sedang diproses admin
+3 = Sudah diproses admin
+Masukkan angka (1-3):`, "");
+
+  if (!newStatus) return;
+
+  if (newStatus === "1") item.status = "open";
+  else if (newStatus === "2") item.status = "processing";
+  else if (newStatus === "3") item.status = "done";
+  else return notify("Pilihan tidak valid", "error");
+
+  saveData(dbNow);
+  renderList();
+  notify("Status berhasil diperbarui", "success");
+};
+
+
+// =========================================================
+// 4. ADMIN HAPUS LAPORAN
+// =========================================================
+
+window.deleteReport = function(id) {
+  if (!confirm("Hapus laporan ini?")) return;
+
+  const dbNow = loadData();
+  dbNow.items = dbNow.items.filter(x => x.id !== id);
+  saveData(dbNow);
+  renderList();
+  notify("Laporan berhasil dihapus", "success");
+};
+
+
+// =========================================================
+// 5. TANDAI TERAMBIL UNTUK USER BIASA
+// =========================================================
+
+window.markAsClaimed = function(id) {
+  if (!confirm("Tandai barang ini sebagai sudah terambil?")) return;
+
+  const dbNow = loadData();
+  const item = dbNow.items.find(x => x.id === id);
+  if (!item) return;
+
+  item.status = "done";
+  saveData(dbNow);
+  
+  // Refresh tampilan laporan saya
+  const reporter = document.getElementById('myReporter').value.trim();
+  if (reporter) {
+    renderMyList(reporter);
+  }
+  
+  notify("Barang berhasil ditandai sebagai terambil", "success");
+};
+
+
+// =========================================================
+// 6. EKSPOR KE EXCEL
+// =========================================================
+
+document.getElementById('exportExcelBtn').onclick = function() {
+  const data = loadData();
+  let csvContent = "Nama Barang,Ciri-ciri,Nama Pengirim,Tanggal Kirim,Tanggal Selesai,Status,Jenis\n";
+  
+  data.items.forEach(item => {
+    const reporterParts = item.reporter.split('/').map(part => part.trim());
+    const nama = reporterParts[0] || '';
+    const tanggalSelesai = item.status === 'done' ? new Date().toISOString().slice(0,10) : 'Masih diproses';
+    
+    csvContent += `"${item.title}","${item.description || ''}","${nama}","${item.date}","${tanggalSelesai}","${statusToText(item.status)}","${item.type === 'lost' ? 'Hilang' : 'Ditemukan'}"\n`;
+  });
+  
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "laporan_kehilangan_penemuan.csv";
+  link.click();
+  notify("Data berhasil diekspor ke CSV", "success");
+};
+
+
+// =========================================================
+// 7. PRINT LAPORAN YANG LEBIH BAGUS
+// =========================================================
+
+document.getElementById('printBtn').onclick = function() {
+  const data = loadData();
+  const printWindow = window.open('', '_blank');
+  
+  let printContent = `
+    <html>
+      <head>
+        <title>Laporan Kehilangan & Penemuan - SMAN 1 Bangkalan</title>
+        <style>
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+          * { margin: 0; padding: 0; box-sizing: border-box; }
+          body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 30px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+          }
+          .print-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+          }
+          .print-header {
+            background: linear-gradient(135deg, #2b6cb0, #4299e1);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+          }
+          .print-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+          }
+          .print-header h2 {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+          }
+          .print-logo {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+          }
+          .print-content {
+            padding: 40px;
+          }
+          .print-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+          }
+          .stat-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+          }
+          .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2b6cb0;
+            margin-bottom: 5px;
+          }
+          .stat-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+          }
+          table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px;
+            font-size: 14px;
+          }
+          th { 
+            background: #f1f5f9; 
+            color: #475569;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 2px solid #e2e8f0;
+          }
+          td { 
+            padding: 12px 15px; 
+            border-bottom: 1px solid #e2e8f0;
+          }
+          tr:hover {
+            background: #f8fafc;
+          }
+          .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+          }
+          .status-open { background: #fef3c7; color: #d97706; }
+          .status-processing { background: #dbeafe; color: #1d4ed8; }
+          .status-done { background: #dcfce7; color: #16a34a; }
+          .type-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+          }
+          .type-lost { background: #fef2f2; color: #dc2626; }
+          .type-found { background: #f0fdf4; color: #16a34a; }
+          .print-footer {
+            background: #f8fafc;
+            padding: 20px 40px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid #e2e8f0;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="print-container">
+          <div class="print-header">
+            <div class="print-logo">S1B</div>
+            <h1>LAPORAN KEHILANGAN & PENEMUAN</h1>
+            <h2>SMAN 1 BANGKALAN</h2>
+          </div>
+          
+          <div class="print-content">
+            <div class="print-stats">
+              <div class="stat-card">
+                <div class="stat-number">${data.items.length}</div>
+                <div class="stat-label">Total Laporan</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">${data.items.filter(i => i.type === 'lost').length}</div>
+                <div class="stat-label">Kehilangan</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">${data.items.filter(i => i.type === 'found').length}</div>
+                <div class="stat-label">Penemuan</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">${data.items.filter(i => i.status === 'done').length}</div>
+                <div class="stat-label">Selesai</div>
+              </div>
+            </div>
+            
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Barang</th>
+                  <th>Ciri-ciri</th>
+                  <th>Nama Pengirim</th>
+                  <th>Tanggal Kirim</th>
+                  <th>Tanggal Selesai</th>
+                  <th>Status</th>
+                  <th>Jenis</th>
+                </tr>
+              </thead>
+              <tbody>
+  `;
+  
+  data.items.forEach(item => {
+    const reporterParts = item.reporter.split('/').map(part => part.trim());
+    const nama = reporterParts[0] || '';
+    const tanggalSelesai = item.status === 'done' ? new Date().toISOString().slice(0,10) : '-';
+    const statusClass = item.status === 'open' ? 'status-open' : item.status === 'processing' ? 'status-processing' : 'status-done';
+    
+    printContent += `
+      <tr>
+        <td><strong>${item.title}</strong></td>
+        <td>${item.description || '-'}</td>
+        <td>${nama}</td>
+        <td>${item.date}</td>
+        <td>${tanggalSelesai}</td>
+        <td><span class="status-badge ${statusClass}">${statusToText(item.status)}</span></td>
+        <td><span class="type-badge ${item.type === 'lost' ? 'type-lost' : 'type-found'}">${item.type === 'lost' ? 'Hilang' : 'Ditemukan'}</span></td>
+      </tr>
+    `;
+  });
+  
+  printContent += `
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="print-footer">
+            <p>Dicetak pada: ${new Date().toLocaleString('id-ID', { 
+              weekday: 'long', 
+              year: 'numeric', 
+              month: 'long', 
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            })}</p>
+            <p style="margin-top: 5px;">© ${new Date().getFullYear()} SMAN 1 Bangkalan - Sistem Laporan Kehilangan & Penemuan</p>
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
+  
+  printWindow.document.write(printContent);
+  printWindow.document.close();
+  printWindow.focus();
+  setTimeout(() => {
+    printWindow.print();
+  }, 500);
+};
+</script>
+``
